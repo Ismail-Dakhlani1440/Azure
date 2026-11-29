@@ -1,0 +1,80 @@
+Issue Id,Summary,Issue Type,Labels,Labels,Labels,Labels,Description,Due date,Parent,Story point estimate,Custom field (Start date)
+20000,"EPIC-001: Phase 1 - Exploration & Modeling in Python",Epic,phase1,python,eda,ml,"Load, clean, explore, engineer features, train linear regression + statistical model and evaluate vs lag24 baseline",24/11/2026,,23,23/11/2026
+20001,"EPIC-002: Data Ingestion with ADF & ADLS Gen2",Epic,phase2,azure,adf,adls,"ADF Copy Data pipeline loading the CSV into the Data Lake raw zone (North Europe)",25/11/2026,,9,25/11/2026
+20002,"EPIC-003: Azure ML Workspace, Compute & Data Asset",Epic,phase2,azure,aml,setup,"Workspace, datastore on /raw/, compute cluster DS11_v2 and data asset",25/11/2026,,7,25/11/2026
+20003,"EPIC-004: Azure ML Designer Training Pipeline",Epic,phase2,aml,designer,training,"Cleaning, feature engineering, chronological split, training, scoring, evaluation and model registration",26/11/2026,,14,26/11/2026
+20004,"EPIC-005: Inference, SDK Bonus & Delivery",Epic,phase2,inference,sdk,docs,"Real-time inference pipeline, SDK bonus, GDPR documentation, README and cost cleanup",27/11/2026,,13,27/11/2026
+20005,"US-001: Project Setup & Data Loading",Story,phase1,python,loading,,"Environment ready, CSV loaded with Pandas, Datetime converted, structure and statistics explored",23/11/2026,20000,2,23/11/2026
+20006,"US-002: Data Cleaning",Story,phase1,cleaning,quality,,"Duplicates, missing timestamps (DST) and consumption anomalies handled with justified choices, data sorted chronologically",23/11/2026,20000,3,23/11/2026
+20007,"US-003: Exploratory Data Analysis & Seasonality",Story,phase1,eda,seasonality,,"Time evolution, hour/day/month variations, trends and seasonalities including statistical diagnostics",23/11/2026,20000,5,23/11/2026
+20008,"US-004: Feature Engineering",Story,phase1,features,lags,,"Temporal features, lag24, lag168, roll_24 and categorical encoding",24/11/2026,20000,3,24/11/2026
+20009,"US-005: Data Preparation & Chronological Split",Story,phase1,split,prep,,"Target and features defined, 80/20 chronological train/test split",24/11/2026,20000,2,24/11/2026
+20010,"US-006: Model Training & Comparison",Story,phase1,model,statistics,,"Linear regression (required), lag24 baseline and SARIMAX with Fourier terms as statistical challenger",24/11/2026,20000,5,24/11/2026
+20011,"US-007: Evaluation & Residual Analysis",Story,phase1,evaluation,residuals,,"MAE, RMSE, R2, MAPE on the same 24h-ahead horizon, plots of actual vs predicted, residual diagnostics",24/11/2026,20000,3,24/11/2026
+20012,"US-008: Provision Resource Group & ADLS Gen2",Story,azure,adls,infra,,"Resource group and storage account with hierarchical namespace in North Europe",25/11/2026,20001,2,25/11/2026
+20013,"US-009: ADF Copy Data Pipeline",Story,azure,adf,ingestion,,"Pipeline with HTTP source and ADLS sink, format and structure validated",25/11/2026,20001,5,25/11/2026
+20014,"US-010: Data Lake Raw Zone Organization",Story,azure,adls,raw,,"Raw data stored unmodified in /raw/YYYY/MM/DD/ with timestamp",25/11/2026,20001,2,25/11/2026
+20015,"US-011: AML Workspace & Datastore",Story,azure,aml,datastore,,"Workspace created and datastore pointing to the raw zone of the Data Lake",25/11/2026,20002,3,25/11/2026
+20016,"US-012: Compute Cluster Configuration",Story,azure,aml,compute,,"CPU cluster Standard_DS11_v2 (2 vCPU / 14 GB) min 0 max 1 nodes autoscale",25/11/2026,20002,2,25/11/2026
+20017,"US-013: Data Asset Creation",Story,azure,aml,dataset,,"Data asset created in Data > Data assets from the datastore selecting CSV files in /raw/",25/11/2026,20002,2,25/11/2026
+20018,"US-014: Designer Data Cleaning",Story,aml,designer,cleaning,,"Summarize Data, Clean Missing Data, Remove Duplicate Rows and Edit Metadata modules",26/11/2026,20003,3,26/11/2026
+20019,"US-015: Designer Feature Engineering",Story,aml,designer,features,,"Execute Python Script creating Hour, DayOfWeek, Month, Quarter, Year, DayOfYear",26/11/2026,20003,3,26/11/2026
+20020,"US-016: Designer Split, Training & Scoring",Story,aml,designer,training,,"Select Columns, non-randomized 80/20 split, Train Model and Score Model",26/11/2026,20003,5,26/11/2026
+20021,"US-017: Designer Evaluation & Model Registration",Story,aml,designer,evaluation,,"Evaluate Model, interpret metrics and limits, register forecastingmodelv1",26/11/2026,20003,3,26/11/2026
+20022,"US-018: Real-time Inference Pipeline",Story,aml,inference,designer,,"Convert training pipeline to real-time inference pipeline keeping import, features and Score Model",27/11/2026,20004,3,27/11/2026
+20023,"US-019: Bonus - Azure ML Python SDK",Story,aml,sdk,bonus,,"Interact with Azure ML via SDK v2: connect, submit training job on cluster, register model",27/11/2026,20004,5,27/11/2026
+20024,"US-020: GDPR & Security Documentation",Story,docs,gdpr,security,,"EU residency, RBAC, managed identity, encryption, private access, retention and traceability",27/11/2026,20004,2,27/11/2026
+20025,"US-021: README, Screenshots & Cost Cleanup",Story,docs,delivery,cost,,"Architecture, steps, decisions, metrics, screenshots and resource cleanup before 17:00",27/11/2026,20004,3,27/11/2026
+20026,"T-001.001: Load CSV & Convert Datetime",Subtask,phase1,pandas,loading,,"pd.read_csv and pd.to_datetime on Datetime column",23/11/2026,20005,1,23/11/2026
+20027,"T-001.002: Inspect Structure & Statistics",Subtask,phase1,pandas,eda,,"dtypes, info, describe, missing values and time coverage",23/11/2026,20005,1,23/11/2026
+20028,"T-002.001: Detect Duplicates & DST Timestamps",Subtask,phase1,cleaning,duplicates,,"Full-row and timestamp duplicates, aggregate DST duplicates by mean",23/11/2026,20006,1,23/11/2026
+20029,"T-002.002: Reindex Hourly & Fill Gaps",Subtask,phase1,cleaning,missing,,"Hourly reindex, interpolate missing hours and justify the method",23/11/2026,20006,1,23/11/2026
+20030,"T-002.003: Detect & Treat Anomalies",Subtask,phase1,cleaning,outliers,,"IQR or z-score detection on PJME_MW, inspect and justify treatment, sort chronologically",23/11/2026,20006,1,23/11/2026
+20031,"T-003.001: Plot Time Series & Rolling Trend",Subtask,phase1,eda,viz,,"Full series plot with weekly and yearly rolling means",23/11/2026,20007,1,23/11/2026
+20032,"T-003.002: Hour, Day & Month Profiles",Subtask,phase1,eda,viz,,"Boxplots by hour, day of week, month and hour x weekday heatmap",23/11/2026,20007,2,23/11/2026
+20033,"T-003.003: MSTL Decomposition",Subtask,phase1,eda,statistics,,"Decompose with periods 24 and 168 to isolate trend and seasonalities",23/11/2026,20007,1,23/11/2026
+20034,"T-003.004: Stationarity Tests & ACF/PACF",Subtask,phase1,eda,statistics,,"ADF and KPSS tests, ACF/PACF plots to guide ARIMA orders",23/11/2026,20007,1,23/11/2026
+20035,"T-004.001: Temporal Features",Subtask,phase1,features,calendar,,"Hour, DayOfWeek, Month, Year, IsWeekend",24/11/2026,20008,1,24/11/2026
+20036,"T-004.002: Lags & Rolling Mean",Subtask,phase1,features,lags,,"lag24, lag168 and roll_24 computed with shift(1) to avoid leakage",24/11/2026,20008,1,24/11/2026
+20037,"T-004.003: Encode Categorical Variables",Subtask,phase1,features,encoding,,"One-hot encode DayOfWeek and Month for the linear model",24/11/2026,20008,1,24/11/2026
+20038,"T-005.001: Define Target & Features",Subtask,phase1,prep,features,,"Target PJME_MW, feature list, drop NaN rows created by lags",24/11/2026,20009,1,24/11/2026
+20039,"T-005.002: Chronological 80/20 Split",Subtask,phase1,split,validation,,"Split without shuffle and verify last train date < first test date",24/11/2026,20009,1,24/11/2026
+20040,"T-006.001: Train Linear Regression",Subtask,phase1,model,sklearn,,"Scikit-learn LinearRegression on engineered features",24/11/2026,20010,1,24/11/2026
+20041,"T-006.002: lag24 Baseline",Subtask,phase1,model,baseline,,"Naive forecast equal to the value 24 hours earlier",24/11/2026,20010,1,24/11/2026
+20042,"T-006.003: SARIMAX with Fourier Terms",Subtask,phase1,model,statistics,,"Dynamic harmonic regression on recent 2-3 years window with daily, weekly and yearly Fourier terms",24/11/2026,20010,3,24/11/2026
+20043,"T-007.001: Metrics Comparison Table",Subtask,phase1,evaluation,metrics,,"MAE, RMSE, R2, MAPE for all models on the same rolling 24h-ahead test horizon",24/11/2026,20011,1,24/11/2026
+20044,"T-007.002: Actual vs Predicted Plots",Subtask,phase1,evaluation,viz,,"Full test period and zoom on one week",24/11/2026,20011,1,24/11/2026
+20045,"T-007.003: Residual Diagnostics",Subtask,phase1,residuals,statistics,,"Residual distribution, residual ACF, Ljung-Box test, errors by hour and month",24/11/2026,20011,1,24/11/2026
+20046,"T-008.001: Create Resource Group",Subtask,azure,infra,northeurope,,"Resource group in North Europe with naming convention and tags",25/11/2026,20012,1,25/11/2026
+20047,"T-008.002: Create ADLS Gen2 Account",Subtask,azure,adls,infra,,"Storage account with hierarchical namespace enabled, container and no public access",25/11/2026,20012,1,25/11/2026
+20048,"T-009.001: Create Linked Services",Subtask,azure,adf,linkedservice,,"HTTP linked service for the source URL and ADLS Gen2 linked service with managed identity",25/11/2026,20013,2,25/11/2026
+20049,"T-009.002: Configure Copy Data Activity",Subtask,azure,adf,copy,,"DelimitedText datasets, first row as header, schema import and validation",25/11/2026,20013,2,25/11/2026
+20050,"T-009.003: Debug Run & Export Pipeline JSON",Subtask,azure,adf,export,,"Run pipeline, check monitoring output and export JSON to repo",25/11/2026,20013,1,25/11/2026
+20051,"T-010.001: Dynamic Raw Path YYYY/MM/DD",Subtask,azure,adls,raw,,"Sink folder expression concat raw/ with formatDateTime(utcNow(),'yyyy/MM/dd')",25/11/2026,20014,1,25/11/2026
+20052,"T-010.002: Verify Raw File Integrity",Subtask,azure,adls,quality,,"Row count and size match source, file left unmodified",25/11/2026,20014,1,25/11/2026
+20053,"T-011.001: Create AML Workspace",Subtask,azure,aml,workspace,,"Workspace in North Europe in the project resource group",25/11/2026,20015,1,25/11/2026
+20054,"T-011.002: Register ADLS Datastore",Subtask,azure,aml,datastore,,"Datastore on the Data Lake container targeting raw zone with identity-based access",25/11/2026,20015,2,25/11/2026
+20055,"T-012.001: Create Compute Cluster",Subtask,azure,aml,compute,,"Standard_DS11_v2 CPU, min 0, max 1 node, autoscale enabled",25/11/2026,20016,1,25/11/2026
+20056,"T-012.002: Check vCPU Quota",Subtask,azure,aml,quota,,"Verify DSv2 family quota in North Europe before cluster creation",25/11/2026,20016,1,25/11/2026
+20057,"T-013.001: Create Data Asset from Raw",Subtask,azure,aml,dataset,,"Data asset from datastore selecting CSV files under /raw/",25/11/2026,20017,1,25/11/2026
+20058,"T-013.002: Explore Data Asset",Subtask,azure,aml,dataset,,"Preview and profile the data asset in Studio",25/11/2026,20017,1,25/11/2026
+20059,"T-014.001: Summarize Data Module",Subtask,aml,designer,stats,,"Add dataset to canvas and inspect descriptive statistics",26/11/2026,20018,1,26/11/2026
+20060,"T-014.002: Clean Missing & Remove Duplicates",Subtask,aml,designer,cleaning,,"Choose and justify missing-value strategy, remove duplicate rows",26/11/2026,20018,1,26/11/2026
+20061,"T-014.003: Edit Metadata for Datetime",Subtask,aml,designer,metadata,,"Set Datetime column type to DateTime",26/11/2026,20018,1,26/11/2026
+20062,"T-015.001: Python Script Temporal Features",Subtask,aml,designer,python,,"Hour, DayOfWeek, Month, Quarter, Year, DayOfYear in Execute Python Script",26/11/2026,20019,2,26/11/2026
+20063,"T-015.002: Sort Chronologically in Script",Subtask,aml,designer,python,,"Sort by Datetime so the downstream split respects chronology",26/11/2026,20019,1,26/11/2026
+20064,"T-016.001: Select Columns in Dataset",Subtask,aml,designer,columns,,"Keep target and relevant features only",26/11/2026,20020,1,26/11/2026
+20065,"T-016.002: Non-Randomized 80/20 Split",Subtask,aml,designer,split,,"Untick Randomized split and verify train/test date boundaries",26/11/2026,20020,2,26/11/2026
+20066,"T-016.003: Train Model & Score Model",Subtask,aml,designer,training,,"Regression algorithm choice justified, train on 80%, score on 20%",26/11/2026,20020,2,26/11/2026
+20067,"T-017.001: Evaluate Model & Interpret",Subtask,aml,designer,evaluation,,"Interpret MAE, RMSE, R2 and identify model limits vs Phase 1",26/11/2026,20021,1,26/11/2026
+20068,"T-017.002: Register forecastingmodelv1",Subtask,aml,designer,registry,,"Register trained model from Train Model outputs",26/11/2026,20021,1,26/11/2026
+20069,"T-018.001: Create Real-time Inference Pipeline",Subtask,aml,inference,designer,,"Create inference pipeline > Real-time inference pipeline",27/11/2026,20022,2,27/11/2026
+20070,"T-018.002: Clean Up & Test Inference Graph",Subtask,aml,inference,designer,,"Remove training modules, keep import, feature engineering and Score Model, submit run",27/11/2026,20022,1,27/11/2026
+20071,"T-019.001: Connect with MLClient",Subtask,aml,sdk,auth,,"azure-ai-ml MLClient with DefaultAzureCredential, list datastores and assets",27/11/2026,20023,1,27/11/2026
+20072,"T-019.002: Submit Training Job to Cluster",Subtask,aml,sdk,job,,"Command job running the SARIMAX or regression script on the DS11_v2 cluster",27/11/2026,20023,3,27/11/2026
+20073,"T-019.003: Register Model via SDK",Subtask,aml,sdk,registry,,"Register job output model with version and tags",27/11/2026,20023,1,27/11/2026
+20074,"T-020.001: Write GDPR Compliance Section",Subtask,docs,gdpr,compliance,,"Data nature, EU residency, retention, traceability and minimization",27/11/2026,20024,1,27/11/2026
+20075,"T-020.002: Review RBAC & Access",Subtask,docs,security,rbac,,"Least privilege roles, managed identities, no keys in code or repo",27/11/2026,20024,1,27/11/2026
+20076,"T-021.001: Write README",Subtask,docs,readme,architecture,,"Architecture diagram, steps, decisions, metrics and limits",27/11/2026,20025,2,27/11/2026
+20077,"T-021.002: Capture Screenshots",Subtask,docs,screenshots,delivery,,"ADF, Data Lake, cluster config, Designer pipelines, metrics and registry",27/11/2026,20025,1,27/11/2026
+20078,"T-021.003: Cost Cleanup",Subtask,azure,cost,cleanup,,"Stop compute, check cluster at 0 nodes, plan resource group deletion after review",27/11/2026,20025,1,27/11/2026
